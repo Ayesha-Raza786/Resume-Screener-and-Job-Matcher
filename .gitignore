@@ -1,0 +1,22 @@
+
+# Python environment
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+.env.*
+
+# Dataset - keep resume data private
+data/
+
+# Trained model files
+models/
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+
+# VS Code local settings
+.vscode/
