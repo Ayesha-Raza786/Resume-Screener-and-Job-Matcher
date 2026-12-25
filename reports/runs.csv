@@ -1,0 +1,2 @@
+time,new_files,rows,accuracy,macro_f1,status,reason
+2026-12-25T20:43:59+00:00,,1784,0.7123,0.6791,accepted,macro F1 0.6791 (required 0.6400)
