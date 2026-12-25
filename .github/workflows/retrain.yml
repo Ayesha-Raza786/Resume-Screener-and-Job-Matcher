@@ -1,0 +1,36 @@
+name: Retrain model
+on:
+  push:
+    branches: [main]
+    paths: ["data/new/**.csv", "src/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: retrain
+
+jobs:
+  retrain:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt pytest
+      - run: python -m src.train
+      - run: python -m pytest -q
+      - name: Save model, data and log
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          if [ "${{ job.status }}" = "success" ]; then
+            git add -A models data reports
+          else
+            git add -A data reports
+          fi
+          git diff --cached --quiet || git commit -m "Retrain run: ${{ job.status }}"
+          git pull --rebase --autostash
+          git push
