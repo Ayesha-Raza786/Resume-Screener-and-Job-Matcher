@@ -43,7 +43,7 @@ def make_pipeline():
                                   stop_words="english", ngram_range=(1, 2),
                                   max_features=10000, min_df=2, max_df=0.95,
                                   sublinear_tf=True)),
-        ("svm", LinearSVC(class_weight="balanced", random_state=42, max_iter=5000)),
+        ("svm", LinearSVC(C=8, class_weight="balanced", random_state=42, max_iter=5000)),
     ])
 
 
