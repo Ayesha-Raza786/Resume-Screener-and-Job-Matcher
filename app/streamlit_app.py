@@ -17,12 +17,18 @@ info = json.loads(METRICS_PATH.read_text())
 st.caption(f"Live model trained {info['trained_at'][:10]} on {info['rows']} resumes. "
            f"Test macro F1: {info['macro_f1']:.2f}")
 
-upload = st.file_uploader("Resume (PDF or TXT)", type=["pdf", "txt"])
-job = st.text_area("Job description", height=180)
+with st.form("match_form"):
+    upload = st.file_uploader("Resume (PDF or TXT)", type=["pdf", "txt"])
+    job = st.text_area("Job description", height=180)
+    submitted = st.form_submit_button("Check match")
 
-if st.button("Check match"):
-    if not upload or not job.strip():
-        st.warning("Add a resume and a job description first.")
+if submitted:
+    if upload is None:
+        st.warning("The resume has not finished uploading. Choose it again, wait "
+                   "until its name appears, then tap Check match.")
+        st.stop()
+    if not job.strip():
+        st.warning("The job description is empty. Type or paste it, then tap Check match.")
         st.stop()
     if upload.name.lower().endswith(".pdf"):
         resume = " ".join(p.extract_text() or "" for p in PdfReader(upload).pages)
