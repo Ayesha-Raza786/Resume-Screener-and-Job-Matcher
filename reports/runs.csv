@@ -2,3 +2,4 @@ time,new_files,rows,accuracy,macro_f1,status,reason
 2026-12-25T20:43:59+00:00,,1784,0.7123,0.6791,accepted,macro F1 0.6791 (required 0.6400)
 2026-12-25T21:32:53+00:00,,1784,0.7082,0.6755,accepted,macro F1 0.6755 (required 0.6741)
 2026-12-26T11:18:19+00:00,good_batch.csv,1984,0.7203,0.6886,accepted,macro F1 0.6886 (required 0.6705)
+2026-12-26T11:22:33+00:00,bad_batch.csv,2784,0.7042,0.6678,rejected,macro F1 0.6678 (required 0.6836)
